@@ -13,10 +13,12 @@
     <div class="DCategoryTopNews2Mobile">
     <div class="row">
 
-    @foreach ($subposts as $subpostsv)
+    {{-- @foreach ($subposts as $subpostsv)
     @php
         $slug=preg_replace('/\s+/u', '-', trim($subpostsv->title));
     @endphp
+
+    
     <div class="col-lg-3 col-sm-6 d-flex">
     <div class="DCategoryTopNews2 align-self-stretch">
     <a href="{{ URL::to('view-post/'.$subpostsv->id.'/'.$slug) }}">
@@ -29,7 +31,37 @@
     </div>
     </div>
 
-    @endforeach
+    @endforeach---}}
+
+@forelse ($subposts as $subpostsv)
+@php
+    $slug = preg_replace('/\s+/u', '-', trim($subpostsv->title));
+@endphp
+<div class="col-lg-3 col-sm-6 d-flex">
+    <div class="DCategoryTopNews2 align-self-stretch">
+        <a href="{{ URL::to('view-post/'.$subpostsv->id.'/'.$slug) }}">
+            <div class="Imgresize">
+                <figure class="ImgViewer">
+                    <picture class="FixingRatio">
+                        <img src="{{ asset($subpostsv->thumbnail) }}" alt="{{ $subpostsv->title }}" title="{{ $subpostsv->title }}" class="img-fluid img100 ImgRatio">
+                    </picture>
+                </figure>
+            </div>
+            <div class="Desc">
+                <p class="pHead">{{ $subpostsv->title }}</p>
+            </div>
+        </a>
+    </div>
+</div>
+@empty
+<div class="col-12 text-center my-5">
+    <div class="alert alert-info">
+        <p class="text-center text-muted">No posts are available right now — please check back later.</p>
+    </div>
+</div>
+@endforelse
+
+
 
   
 
@@ -70,7 +102,8 @@
     </div>
     <div class="panel-body PanelHeight PanelHeightInner">
         @php
-        $latestnews=DB::table('post')->limit(14)->get()->orderBy('id','DESC');
+        // $latestnews=DB::table('post')->limit(14)->get()->orderBy('id','DESC');
+        $latestnews = DB::table('post')->orderBy('id', 'DESC')->limit(14)->get();
     @endphp
     <div class="tab-content">
     <div class="tab-pane active" id="tabs-1" role="tabpanel">

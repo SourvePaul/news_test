@@ -22,6 +22,11 @@
 <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" type="text/css" href="{{asset('public/fontend/common/css/main.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('public/fontend/common/css/SolaimanLipi.css')}}">
+
+<!-- Swiper CSS & JS (CDN) -->
+<link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css" />
+<script src="https://unpkg.com/swiper@11/swiper-bundle.min.js"></script>
+
 <script type="text/javascript" src="{{asset('public/fontend/js/jquery/2.2.4/jquery.min.js')}}"></script>
 <script async src="https://cse.google.com/cse.js?cx=f381576c2a171a261"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8336649725439257"
@@ -131,6 +136,21 @@ color: #f15726;
 main{
     background: #ebdbdb;
 }*/
+
+<style>
+    .sportsSlider .swiper-pagination {
+        position: static;
+        margin-top: 12px;
+    }
+    .sportsSlider .swiper-pagination-bullet {
+        background: #ccc;
+        opacity: 1;
+    }
+    .sportsSlider .swiper-pagination-bullet-active {
+        background: #00A859;
+    }
+</style>
+
 	</style>
 <div class="DHeaderTop MobileHide">
 <div class="container">
@@ -198,7 +218,7 @@ $currentdate = date('');
 </div>
 </div>
 </div>
-<div class="DHeaderAdd MobileHide">
+{{-- <div class="DHeaderAdd MobileHide">
 <div class="container">
 <div class="row">
 	@foreach ($ad as $adv)
@@ -217,9 +237,9 @@ $currentdate = date('');
 
 </div>
 </div>
-</div>
+</div> --}}
 <div id="myHeader">
-<div class="DHeaderNav MobileHide">
+<div class="DHeaderNav MobileHide" style="background-color:rgba(156, 0, 1, 1);">
 <div class="container">
 <div class="row">
 <div class="col-lg-12 col-sm-12">
@@ -229,9 +249,9 @@ $currentdate = date('');
 <span class="navbar-toggler-icon"></span>
 </button>
 <!--Backend Developed -->
-<div class="collapse navbar-collapse" id="navbarNav">
+<div class="collapse navbar-collapse" id="navbarNav" style="background: radial-gradient(circle, rgb(251 216 105) 0%, rgb(221 29 27) 50%, rgba(156, 0, 1, 1) 100%);">
 <ul class="navbar-nav m-auto">
-<li class="nav-item active"><a class="nav-link" href="/"><i class="fa fa-home"></i></a></li>
+<li class="nav-item active"><a class="nav-link" href="/" style="font-size: 16px;font-weight: bold;"><i class="fa fa-home"></i> প্রচ্ছদ</a></li>
 <!--menu Start-->
 @php
 	$menu=DB::table('menu')->orderBy('id','ASC')->get();
@@ -243,7 +263,9 @@ $currentdate = date('');
 @endphp
 <li class="nav-item dropdown">
 	<div class="dropdown">
-	<a class="nav-link dropdown-toggle" href="{{URL::to('/posts/'.$menuv->id.'/'.$menuv->menuname)}}" id="dropdownMenuButton" role="button" data-toggle="dropdown disable" aria-haspopup="true" aria-expanded="false">{{$menuv->menuname}}  <?php
+	<a class="nav-link dropdown-toggle" href="{{URL::to('/posts/'.$menuv->id.'/'.$menuv->menuname)}}" id="dropdownMenuButton" role="button" data-toggle="dropdown disable" aria-haspopup="true" aria-expanded="false">
+        {{$menuv->menuname}}  
+        <?php
           if($menuv->subm == 1){
             echo '<i class="fa fa-angle-down"></i>';
           }
@@ -346,17 +368,25 @@ $currentdate = date('');
 	@php
 		$footercontent=DB::table('footer')->first();
 	@endphp
-<div class="DFooterTop">
-<div class="container">
-<div class="row">
-<div class="col-sm-4 border-right-inner">
-<div class="row h-100"><div class="col-sm-12 m-auto"><div class="DFLogo mb-4">
-<a href="/"><img src="{{asset($header->logo)}}" alt="{{$datasite->site_title}}" title="{{$datasite->site_title}}" class="img-fluid"></a>
-</div>
-<p>{!!$footercontent->section1!!}</p>
-</div></div></div>
-<div class="col-sm-4 text-center border-right-inner">
-<div class="row h-100"><div class="col-sm-12 m-auto"><div class="AddressInfo">
+    <div class="DFooterTop">
+        <div style="width:100%; border-top: 1px solid #fff; padding:5px;"> </div>
+        <div style="width:100%; border-top: 1px solid #fff; padding:10px;"> </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-4 border-right-inner">
+                    <div class="row h-100">
+                        <div class="col-sm-12 m-auto">
+                            <div class="DFLogo mb-4">
+                                <a href="/"><img src="{{asset($header->logo)}}" alt="{{$datasite->site_title}}" title="{{$datasite->site_title}}" class="img-fluid"></a>
+                            </div>
+                            <p>{!!$footercontent->section1!!}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 text-center border-right-inner">
+                    <div class="row h-100">
+                        <div class="col-sm-12 m-auto">
+                            <div class="AddressInfo">
 <p>{!!$footercontent->section2!!}</p>
 </div></div></div>
 </div>
@@ -409,6 +439,35 @@ $(function(){
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+
+<!-- Initialize Slider -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new Swiper('.sportsSlider', {
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            speed: 800,
+            slidesPerView: 1,
+            spaceBetween: 15,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            breakpoints: {
+                576: { slidesPerView: 2 },
+                768: { slidesPerView: 3 },
+                992: { slidesPerView: 4 }
+            },
+            // No arrows
+            navigation: false
+        });
+    });
+</script>
+
 </body>
 
 <!--Backend Developed  -->

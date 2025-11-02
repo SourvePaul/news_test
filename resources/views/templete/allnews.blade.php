@@ -13,7 +13,7 @@
     <div class="DCategoryTopNews2Mobile">
     <div class="row">
 
-    @foreach ($posts as $item)
+    {{-- @foreach ($posts as $item)
     @php
         $slug=preg_replace('/\s+/u', '-', trim($item->title));
     @endphp
@@ -34,7 +34,39 @@
     </div>
     </div>
 
-    @endforeach
+    @endforeach --}}
+
+    @forelse ($posts as $item)
+    @php
+        $slug = preg_replace('/\s+/u', '-', trim($item->title));
+    @endphp
+    <div class="col-lg-3 col-sm-6">
+        <div class="DCategoryTopNews2 align-self-stretch">
+            <a href="{{ URL::to('view-post/'.$item->id.'/'.$slug) }}">
+                <div class="Imgresize">
+                    <figure class="ImgViewer">
+                        <picture class="FixingRatio">
+                            <img src="{{ asset($item->thumbnail) }}" 
+                                 alt="{{ $item->title }}" 
+                                 title="{{ $item->title }}" 
+                                 class="img-fluid img100 ImgRatio">
+                        </picture>
+                    </figure>
+                </div>
+                <div class="Desc">
+                    <p class="pHead">{{ $item->title }}</p>
+                </div>
+            </a>
+        </div>
+    </div>
+@empty
+    <div class="col-12 text-center my-5">
+        <div class="alert alert-info">
+            <strong>Sorry!</strong> No news articles are available right now. Please check back later.
+        </div>
+    </div>
+@endforelse
+
 
   
 
